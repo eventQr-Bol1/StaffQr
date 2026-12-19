@@ -37,17 +37,17 @@ jobs:
 
       - name: Init Capacitor Android if missing
         run: |
+          CAP="./node_modules/.bin/cap"
           if [ ! -d android ]; then
-            npx cap init "InvitaQR Staff" "com.invitaqr.staff" --web-dir dist
-            npx cap add android
+            "$CAP" add android
           else
-            npx cap sync android
+            "$CAP" sync android
           fi
 
       - name: Ensure CAMERA permission
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
+          if [ -f "$MANIFEST" ] && ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
             sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <application/' "$MANIFEST"
           fi
 
