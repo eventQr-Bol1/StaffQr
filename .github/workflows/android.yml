@@ -68,10 +68,10 @@ jobs:
           chmod +x gradlew
           for attempt in 1 2 3; do
             echo "Intento Gradle #$attempt..."
-            if ./gradlew assembleDebug --no-daemon --refresh-dependencies=false; then
+            if ./gradlew assembleDebug --no-daemon; then
               exit 0
             fi
-            sleep $((attempt * 15))
+            sleep $((attempt * 20))
           done
           exit 1
 
